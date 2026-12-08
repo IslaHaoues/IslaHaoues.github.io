@@ -5,8 +5,9 @@
 {
   const $ = s => document.querySelector(s);
   const FILES = ['click', 'open', 'close', 'tick', 'toggle', 'power', 'hdd', 'meow', 'purr', 'lofi'];
-  const LEVEL = { click: .35, open: .4, close: .35, tick: .3, toggle: .35, power: .4, hdd: .065, meow: .5, purr: .5 };
-  const MUSIC_LEVEL = .054;                                   // very quiet, in the background
+  const LEVEL = { click: .35, open: .4, close: .35, tick: .3, toggle: .35, power: .4, hdd: 1, meow: .5, purr: .5 };
+  const MUSIC_LEVEL = 1;      // the quietness is built into the files themselves (hdd-quiet, lofi-quiet)
+  const SRC = { hdd: 'hdd-quiet', lofi: 'lofi-quiet' };
   const store = {
     get(k, d) { try { const v = localStorage.getItem('islaos-' + k); return v === null ? d : v === '1'; } catch { return d; } },
     set(k, v) { try { localStorage.setItem('islaos-' + k, v ? '1' : '0'); } catch { /* private mode */ } }
@@ -17,7 +18,7 @@
 
   // fetch the files right away (no sound yet); they are decoded once the visitor has clicked
   const ver = (document.querySelector('script[src*="audio.js"]')?.src.split('?')[1]) || '';
-  FILES.forEach(n => { raw[n] = fetch(`assets/audio/${n}.mp3${ver ? '?' + ver : ''}`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); });
+  FILES.forEach(n => { raw[n] = fetch(`assets/audio/${SRC[n] || n}.mp3${ver ? '?' + ver : ''}`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); });
 
   function unlock() {
     if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
