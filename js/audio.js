@@ -5,8 +5,8 @@
 {
   const $ = s => document.querySelector(s);
   const FILES = ['click', 'open', 'close', 'tick', 'toggle', 'power', 'hdd', 'meow', 'purr', 'lofi'];
-  const LEVEL = { click: .35, open: .4, close: .35, tick: .3, toggle: .35, power: .7, hdd: .12, meow: .5, purr: .5 };
-  const MUSIC_LEVEL = .0715;                                   // very quiet, in the background
+  const LEVEL = { click: .35, open: .4, close: .35, tick: .3, toggle: .35, power: .4, hdd: .065, meow: .5, purr: .5 };
+  const MUSIC_LEVEL = .054;                                   // very quiet, in the background
   const store = {
     get(k, d) { try { const v = localStorage.getItem('islaos-' + k); return v === null ? d : v === '1'; } catch { return d; } },
     set(k, v) { try { localStorage.setItem('islaos-' + k, v ? '1' : '0'); } catch { /* private mode */ } }
