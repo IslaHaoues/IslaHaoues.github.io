@@ -206,7 +206,7 @@
   }));
 
   /* ---------- Start up ---------- */
-  $('#icons').innerHTML = window.DESK.map(iconBtn).join('');
+  $('#icons').innerHTML = window.DESK.concat('special').map(iconBtn).join('');
   $('#start-ic').src = PIX.url('badge:clover');
   tick(); setInterval(tick, 15000);
   PIX.wallpaper($('#wall'));
