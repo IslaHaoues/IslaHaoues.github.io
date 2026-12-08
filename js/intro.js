@@ -542,13 +542,16 @@
     const BOOT = '#1b1a1f', BOOT_HI = '#3a3842', BOOT_LO = '#0f0e12';
     for (const s of [-1, 1]) {
       const lx = ch + s * 8;
-      for (let y = 190; y < 207; y++) {
-        const x0 = lx - 3 + s * Math.round((y - 190) * .12), w = y > 203 ? 5 : 6;
-        R(x0, y, w, 1, BOOT); P(s < 0 ? x0 : x0 + w - 1, y, BOOT_LO); if (y % 3) P(s < 0 ? x0 + 4 : x0 + 1, y, BOOT_HI);
+      for (let y = 190; y < 204; y++) {                                          // bare calves below the skirt
+        const w = y < 199 ? 5 : 4, x0 = lx - 2 + (s > 0 ? 0 : 5 - w);
+        R(x0, y, w, 1, SKIN); P(s < 0 ? x0 : x0 + w - 1, y, SKIN_LO); P(s < 0 ? x0 + w - 1 : x0, y, SKIN_HI);
       }
-      const fx = lx + s * 2;
-      R(fx - 3, 207, 6, 1, BOOT_HI);                                             // top of the heel
-      R(fx - 2, 208, 4, 2, BOOT_LO);                                             // block heel
+      // black ankle boots, seen from behind: a slim shaft, the rounded heel of the foot, then a small heel
+      const bx = lx - 2 + (s > 0 ? 0 : 1);
+      for (let y = 203; y < 208; y++) { R(bx, y, 4, 1, BOOT); P(s < 0 ? bx : bx + 3, y, BOOT_LO); P(s < 0 ? bx + 2 : bx + 1, y, BOOT_HI); }
+      R(bx - 1, 208, 6, 1, BOOT); P(bx - 1, 208, BOOT_LO); P(bx + 4, 208, BOOT_LO);
+      R(bx, 209, 4, 1, BOOT_LO);
+      R(bx + 1, 210, 2, 1, BOOT_LO);
     }
     // chair
     for (let y = 171; y < 193; y++) { const inset = y < 174 ? 174 - y : 0; R(ch - 16 + inset, y, 33 - inset * 2, 1, '#3b3f4a'); }
