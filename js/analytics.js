@@ -3,7 +3,7 @@
    A small note asks once (after the intro); the answer is remembered in this browser.
    window.track(name, params) sends one event; the site calls it for the moments worth measuring. */
 {
-  const ID = 'G-M72814FF5B';
+  const ID = 'G-78R2LN7KL2';
   const KEY = 'islaos-consent';
   const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const save = v => { try { localStorage.setItem(KEY, v); } catch { /* private mode */ } };
