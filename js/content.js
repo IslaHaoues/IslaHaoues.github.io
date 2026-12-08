@@ -315,7 +315,7 @@
       html: `
         <h3>My CV</h3>
         <p class="lede">My projects, experience, education, certifications and skills.</p>
-        <figure class="cv-page"><img src="assets/img/cv-page.webp" alt="Isla Haoues CV, one page: summary, skills, projects, experience, education and certifications" width="1323" height="1871"></figure>
+        <figure class="cv-page"><div class="cv-map"><img src="assets/img/cv-page.webp" alt="Isla Haoues CV, one page: summary, skills, projects, experience, education and certifications" width="1323" height="1871"><a class="hot" href="https://www.linkedin.com/in/isla-haoues/" target="_blank" rel="noopener" aria-label="LinkedIn" style="left:6.68%;top:8.75%;width:20.17%;height:1.84%"></a><a class="hot" href="https://github.com/IslaHaoues" target="_blank" rel="noopener" aria-label="GitHub" style="left:28.36%;top:8.75%;width:17.02%;height:1.84%"></a><a class="hot" href="https://islahaoues.github.io/" target="_blank" rel="noopener" aria-label="Portfolio site" style="left:46.89%;top:8.75%;width:14.87%;height:1.84%"></a><a class="hot" href="mailto:isla.haoues@gmail.com" aria-label="Email Isla" style="left:6.68%;top:10.44%;width:17.9%;height:1.84%"></a></div></figure>
         <p class="links"><a class="btn" href="assets/Isla-Haoues-CV.pdf" download="Isla-Haoues-CV.pdf">Download CV (PDF)</a><a class="btn ghost" href="assets/Isla-Haoues-CV.pdf" target="_blank" rel="noopener">Open in a new tab</a></p>`
     }
   };
