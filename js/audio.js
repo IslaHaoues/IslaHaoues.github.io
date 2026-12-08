@@ -5,9 +5,9 @@
 {
   const $ = s => document.querySelector(s);
   const FILES = ['click', 'open', 'close', 'tick', 'toggle', 'power', 'hdd', 'meow', 'purr', 'lofi'];
-  const LEVEL = { click: .35, open: .4, close: .35, tick: .3, toggle: .35, power: .4, hdd: 1, meow: .5, purr: .5 };
-  const MUSIC_LEVEL = 1;      // the quietness is built into the files themselves (hdd-quiet, lofi-quiet)
-  const SRC = { hdd: 'hdd-quiet', lofi: 'lofi-quiet' };
+  const LEVEL = { click: .35, open: .4, close: .35, tick: .3, toggle: .35, power: .4, hdd: .5, meow: .5, purr: .5 };
+  const MUSIC_LEVEL = 1;      // the quietness is built into the files themselves (lofi-quiet); the start-up sound is played at half level
+  const SRC = { hdd: 'startup', lofi: 'lofi-quiet' };
   const store = {
     get(k, d) { try { const v = localStorage.getItem('islaos-' + k); return v === null ? d : v === '1'; } catch { return d; } },
     set(k, v) { try { localStorage.setItem('islaos-' + k, v ? '1' : '0'); } catch { /* private mode */ } }

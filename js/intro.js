@@ -537,21 +537,18 @@
       seg(sh[0], sh[1], el[0], el[1], 2, TOP_HI); seg(el[0], el[1], tip[0] - 3, tip[1] - 1, 2, TOP);
       R(tip[0] - 3, tip[1] - 2, 5, 3, SKIN); P(tip[0] + 1, tip[1] - 1, SKIN_LO);
     }
-    // legs: jeans down from under the seat, then plain all-white low-top sneakers (seen from the heel)
+    // legs: tall black boots below the seat (her skirt is hidden by the chair), seen from behind
     const ch = c - 1;
-    const JEAN = '#4f6a96', JEAN_LO = '#3d5478', JEAN_HI = '#6a86b2';
+    const BOOT = '#1b1a1f', BOOT_HI = '#3a3842', BOOT_LO = '#0f0e12';
     for (const s of [-1, 1]) {
       const lx = ch + s * 8;
-      for (let y = 190; y < 204; y++) {
-        const x0 = lx - 3 + s * Math.round((y - 190) * .12);
-        R(x0, y, 6, 1, JEAN); P(s < 0 ? x0 : x0 + 5, y, JEAN_LO); P(s < 0 ? x0 + 4 : x0 + 1, y, JEAN_HI);
+      for (let y = 190; y < 207; y++) {
+        const x0 = lx - 3 + s * Math.round((y - 190) * .12), w = y > 203 ? 5 : 6;
+        R(x0, y, w, 1, BOOT); P(s < 0 ? x0 : x0 + w - 1, y, BOOT_LO); if (y % 3) P(s < 0 ? x0 + 4 : x0 + 1, y, BOOT_HI);
       }
       const fx = lx + s * 2;
-      R(fx - 3, 203, 6, 1, JEAN_LO);                                              // hem
-      R(fx - 3, 204, 6, 3, '#f7f7f9'); R(fx - 1, 204, 2, 2, '#e4e6eb');            // heel and heel tab
-      P(fx - 3, 204, '#dfe1e6'); P(fx + 2, 204, '#dfe1e6');
-      R(fx - 4, 207, 8, 2, '#ffffff'); R(fx - 4, 207, 8, 1, '#e2e4ea');            // chunky midsole
-      R(fx - 4, 209, 8, 1, '#c3c7cf');                                            // sole
+      R(fx - 3, 207, 6, 1, BOOT_HI);                                             // top of the heel
+      R(fx - 2, 208, 4, 2, BOOT_LO);                                             // block heel
     }
     // chair
     for (let y = 171; y < 193; y++) { const inset = y < 174 ? 174 - y : 0; R(ch - 16 + inset, y, 33 - inset * 2, 1, '#3b3f4a'); }
