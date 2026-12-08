@@ -542,8 +542,8 @@
     const BOOT = '#1b1a1f', BOOT_HI = '#3a3842', BOOT_LO = '#0f0e12';
     for (const s of [-1, 1]) {
       const lx = ch + s * 8;
-      for (let y = 190; y < 204; y++) {                                          // bare calves below the skirt
-        const w = y < 199 ? 5 : 4, x0 = lx - 2 + (s > 0 ? 0 : 5 - w);
+      for (let y = 190; y < 204; y++) {                                          // bare legs below the skirt
+        const w = 4, x0 = lx - 2 + (s > 0 ? 0 : 1);                             // straight legs, no calf curve
         R(x0, y, w, 1, SKIN); P(s < 0 ? x0 : x0 + w - 1, y, SKIN_LO); P(s < 0 ? x0 + w - 1 : x0, y, SKIN_HI);
       }
       // black ankle boots, seen from behind: a slim shaft, the rounded heel of the foot, then a small heel
