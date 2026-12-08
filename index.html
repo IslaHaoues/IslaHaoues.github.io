@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isla Haoues · Growth Portfolio</title>
+<meta name="claude:search" content="A personal portfolio styled as a retro pixel-art computer desktop. Visitors open folders and files for an about page, work experience, education, certificates and growth and data projects, each in its own draggable window. Rolling green hills and drifting clouds fill the wallpaper, like an old operating system.">
+<meta name="description" content="Isla Haoues: growth and CRO portfolio. Funnel teardowns, live A/B tests and test analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Pixelify+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="intro">
+  <canvas id="scene" role="img" aria-label="Pixel art: Isla at her desk, typing, with her cat Axel sitting next to the monitor"></canvas>
+  <button id="skip" type="button">Skip intro ›</button>
+</div>
+<div id="os">
+  <canvas id="wall" aria-hidden="true"></canvas>
+
+  <main id="desk">
+    <nav id="icons" aria-label="Desktop"></nav>
+    <div id="secret"></div>
+
+    <section class="hello" aria-labelledby="hello-name">
+      <header class="bar"><h2>welcome.txt</h2></header>
+      <div class="hello-body">
+        <div class="who">
+          <button class="face" type="button" aria-label="Photo of Isla Haoues. Tap to see her pixel-art twin">
+            <img src="assets/img/isla.webp" alt="" width="96" height="96">
+            <img class="twin" src="assets/img/isla-pixel.png" alt="" width="96" height="96">
+          </button>
+          <div><h1 id="hello-name">Isla Haoues</h1>
+          <p class="role">Growth &amp; CRO</p></div>
+        </div>
+        <p>I find where people drop out of a funnel, turn what I see into testable hypotheses, and read the results with the right statistics.</p>
+        <p class="links">
+          <a class="btn" href="#projects" data-open="projects">See my projects</a>
+          <a class="btn ghost" href="#cv" data-open="cv">View CV</a>
+          <a class="btn ghost" href="#contact" data-open="contact">Contact</a>
+        </p>
+        <p class="tip">Click any icon to open it.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="windows"></div>
+
+  <div id="startmenu" hidden>
+    <p class="sm-head">Isla Haoues</p>
+    <div id="sm-items"></div>
+  </div>
+
+  <footer id="taskbar">
+    <button id="start" type="button" aria-expanded="false" aria-controls="startmenu"><img id="start-ic" alt="">IslaOS</button>
+    <div id="tasks" aria-label="Open windows"></div>
+    <time id="clock"></time>
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/pixel.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/easter.js"></script>
+</body>
+</html>
