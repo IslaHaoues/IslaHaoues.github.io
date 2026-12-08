@@ -33,7 +33,7 @@
           <dt>Build and ship</dt><dd>HTML and CSS, Claude Code, Git and GitHub, Vercel</dd>
         </dl>
         <p class="links"><a class="btn" href="#projects" data-open="projects">See my projects</a><a class="btn ghost" href="#contact" data-open="contact">Get in touch</a></p>
-        <p class="note">This desktop was built with Claude Code, the same AI tool I use to build and ship test variants.</p>`
+        <p class="note">This desktop was built with the help of Claude Code, the same AI tool I use to build and ship test variants.</p>`
     },
 
     /* ---------- Experience ---------- */
