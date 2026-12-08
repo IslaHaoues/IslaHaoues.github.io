@@ -599,7 +599,8 @@
   }
 
   function frame(t, b) {
-    const st = b - BOOTED;                                      // story time: seconds since the desktop came up
+    const st = b - BOOTED;
+    const light = b < .5 ? 0 : clamp01((b - .5) / 1.2);           // the room lights come up as the PC starts                                      // story time: seconds since the desktop came up
     g = ctx; OX = 0; OY = 0;
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(shell, 0, 0);
@@ -628,13 +629,25 @@
     drawMouse(st);
     const cat = sprite(282, 104, 60, 62, () => drawAxel(t, st)); ctx.drawImage(cat.c, cat.x, cat.y + DY); whiskers(st);
     const is = sprite(190, 98, 112, 124, () => drawIsla(t, st, powerReach(b))); ctx.drawImage(is.c, is.x, is.y + DY);
+    // before the power-on the room is dark: only the sunset window glows
+    if (light < 1) {
+      const d = 1 - light;
+      ctx.fillStyle = `rgba(14,10,28,${.62 * d})`;
+      ctx.fillRect(0, 0, W, PANE.y + DY); ctx.fillRect(0, PANE.y + PANE.h + DY, W, H);
+      ctx.fillRect(0, PANE.y + DY, PANE.x, PANE.h); ctx.fillRect(PANE.x + PANE.w, PANE.y + DY, W, PANE.h);
+      ctx.fillStyle = `rgba(14,10,28,${.18 * d})`; ctx.fillRect(PANE.x, PANE.y + DY, PANE.w, PANE.h);
+      const wg = ctx.createRadialGradient(138, 120 + DY, 10, 138, 120 + DY, 140);      // sunset spill from the window
+      wg.addColorStop(0, `rgba(255,140,90,${.22 * d})`); wg.addColorStop(1, 'rgba(255,140,90,0)');
+      ctx.fillStyle = wg; ctx.fillRect(0, DY - 20, 300, 300);
+    }
     for (const [x, y] of SCONCES) {                                  // soft, warm glow spreading from each side wall
+      if (light <= 0) break;
       const sg = ctx.createRadialGradient(x, y - 4 + DY, 3, x, y - 4 + DY, 190);
-      sg.addColorStop(0, 'rgba(255,200,140,.32)'); sg.addColorStop(.1, 'rgba(255,165,80,.26)');
-      sg.addColorStop(.45, 'rgba(255,140,60,.16)'); sg.addColorStop(1, 'rgba(255,130,50,0)');
+      sg.addColorStop(0, `rgba(255,200,140,${.32 * light})`); sg.addColorStop(.1, `rgba(255,165,80,${.26 * light})`);
+      sg.addColorStop(.45, `rgba(255,140,60,${.16 * light})`); sg.addColorStop(1, 'rgba(255,130,50,0)');
       ctx.fillStyle = sg; ctx.fillRect(x - 190, y - 194 + DY, 380, 380);
     }
-    ctx.fillStyle = 'rgba(255,140,60,.07)'; ctx.fillRect(0, 0, W, H);         // a cosy orange hue over the room
+    ctx.fillStyle = `rgba(255,140,60,${.07 * light})`; ctx.fillRect(0, 0, W, H);         // a cosy orange hue over the room
     if (b >= 1) {                                               // monitor glow, once it's on
       const gl = ctx.createRadialGradient(260, 127 + DY, 4, 260, 127 + DY, 70);
       gl.addColorStop(0, `rgba(170,215,255,${.16 * clamp01((b - 1) / .5)})`); gl.addColorStop(1, 'rgba(170,215,255,0)');
