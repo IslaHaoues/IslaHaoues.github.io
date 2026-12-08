@@ -180,7 +180,7 @@
   });
 
   /* ---------- Start menu ---------- */
-  const MENU = ['about', 'projects', 'experience', 'education', 'certificates', 'cv', 'contact'];
+  const MENU = ['about', 'projects', 'experience', 'education', 'certificates', 'cv', 'contact', 'special'];
   $('#sm-items').innerHTML = MENU.map(id => {
     const it = ITEMS[id];
     return `<button type="button" data-open="${id}"><img src="${pic(it)}" alt="">${it.title}</button>`;
@@ -206,8 +206,7 @@
   }));
 
   /* ---------- Start up ---------- */
-  $('#icons').innerHTML = window.DESK.concat('special').map(iconBtn).join('');
-  $('#secret').innerHTML = iconBtn('special');
+  $('#icons').innerHTML = window.DESK.map(iconBtn).join('');
   $('#start-ic').src = PIX.url('badge:clover');
   tick(); setInterval(tick, 15000);
   PIX.wallpaper($('#wall'));
