@@ -2,7 +2,8 @@
    Plays on every load. Every object is drawn on its own layer and gets a thin dark outline. */
 {
   const W = 480, CORE = 270;                              // scene width and the height of the room itself
-  const T_ZOOM = 7.5, T_ZOOM_END = 9.0, T_END = 9.5;      // seconds
+  const T_ZOOM = 7.6, T_ZOOM_END = 9.1, T_END = 9.6;      // seconds after the power button is pressed
+  const BOOTED = 2.0;                                     // the desktop is on screen this long after the press
   const LINE = '#2b1d24';
 
   const box = document.getElementById('intro');
@@ -80,7 +81,8 @@
   const MOUSE = [276, 157];
   const SKY = ['#3580d4', '#4391dc', '#56a2e3', '#71b5ea', '#90c8f0', '#b3dcf6'];
   const SUNSET = ['#2b2350', '#43295f', '#6a306c', '#97396f', '#c84a68', '#e8655a', '#f5884b', '#ffb05a', '#ffd27e'];
-  const SWIPES = [2.6, 5.4];                                // when Axel bats at the cursor
+  const SWIPES = [1.2, 3.6];                                // when Axel bats at the cursor (seconds after the desktop appears)
+  const BTN = [297, 183];                                   // the tower's power button
 
   let H = CORE, DY = 0, shell, back, paneSky, paneCity, painting = null, flicker = [];
 
@@ -327,16 +329,16 @@
       for (const y of [180, 197, 215]) { R(321, y, 8, 2, '#e9d3a8'); R(321, y + 2, 8, 1, '#a8875e'); }
     }));
 
-    // beige tower PC under the desk, against the drawers
+    // beige tower PC under the desk, against the drawers; power button and lights at the top
     add(sprite(278, 176, 28, 48, () => {
       R(280, 178, 25, 46, '#d9d0b8'); R(280, 178, 25, 1, '#ece5d1'); R(280, 178, 1, 46, '#e6dec8'); R(303, 178, 2, 46, '#b9ae92');
-      R(283, 182, 19, 5, '#c9bfa4'); R(284, 183, 17, 3, '#b9ae92'); R(286, 184, 13, 1, '#3a3a3a');   // 5.25" drive
-      R(283, 189, 19, 5, '#c9bfa4'); R(284, 190, 17, 3, '#b9ae92'); R(286, 191, 13, 1, '#3a3a3a');                    // second drive bay
-      R(286, 197, 13, 3, '#c9bfa4'); R(288, 198, 9, 1, '#3a3a3a'); R(296, 199, 2, 1, '#9e9478');                        // 3.5" floppy
-      ell(287, 205, 2, 2, '#b9ae92'); P(287, 205, '#ece5d1');                                                          // power button
-      P(293, 204, '#5be37a'); P(296, 204, '#ffb05a');                                                                  // power and disk lights
-      for (let y = 210; y < 220; y += 2) R(284, y, 17, 1, '#b9ae92');                                                  // vents
-      R(282, 222, 4, 2, '#8f866d'); R(299, 222, 4, 2, '#8f866d');                                                      // feet
+      ell(BTN[0], BTN[1], 2, 2, '#b9ae92'); P(BTN[0], BTN[1], '#ece5d1');                                       // power button
+      P(285, 182, '#5be37a'); P(285, 185, '#ffb05a');                                                            // power and disk lights
+      R(283, 189, 19, 5, '#c9bfa4'); R(284, 190, 17, 3, '#b9ae92'); R(286, 191, 13, 1, '#3a3a3a');                // 5.25" drive
+      R(283, 196, 19, 5, '#c9bfa4'); R(284, 197, 17, 3, '#b9ae92'); R(286, 198, 13, 1, '#3a3a3a');                // second bay
+      R(286, 204, 13, 3, '#c9bfa4'); R(288, 205, 9, 1, '#3a3a3a'); R(296, 206, 2, 1, '#9e9478');                  // 3.5" floppy
+      for (let y = 211; y < 220; y += 2) R(284, y, 17, 1, '#b9ae92');                                            // vents
+      R(282, 222, 4, 2, '#8f866d'); R(299, 222, 4, 2, '#8f866d');                                                // feet
     }));
 
     // monitor (beige CRT) with sticky notes
@@ -405,8 +407,8 @@
   const aT = (a, b, c2, d, e2, f, col) => tri(ax(a), ay(b), ax(c2), ay(d), ax(e2), ay(f), col);
   const aP = (x, y, c) => P(ax(x), ay(y), c);
 
-  function drawAxel(t) {
-    const sw = swipeAt(t), focus = !!(sw && sw.focus);
+  function drawAxel(t, st) {
+    const sw = swipeAt(st), focus = !!(sw && sw.focus);
     const hx = 309 - (focus ? 1 : 0), hy = 127 + (focus ? 1 : 0);
     const tw = still ? 0 : Math.sin(t * 3.1) * .8 + Math.sin(t * 7.3) * .3;          // tail tip twitch
     const tail = [[322, 158], [327, 155], [330, 150], [331, 145], [330 + tw, 140], [328 + tw * 1.6, 136]];
@@ -445,8 +447,8 @@
     const ny = ay(hy + 3);
     R(cx - 1, ny, 3, 1, '#2a1a14'); P(cx, ny + 1, '#2a1a14'); P(cx - 1, ny + 2, '#2a1a14'); P(cx + 1, ny + 2, '#2a1a14');
   }
-  function whiskers(t) {
-    const sw = swipeAt(t), f = sw && sw.focus ? 1 : 0;
+  function whiskers(st) {
+    const sw = swipeAt(st), f = sw && sw.focus ? 1 : 0;
     const hx = ax(309 - f), hy = ay(127 + f) + DY;
     ctx.fillStyle = 'rgba(255,250,240,.9)';
     for (const s2 of [-1, 1]) for (const d of [0, 2]) for (let i = 0; i < 5; i++)
@@ -470,12 +472,16 @@
   // she glances at Axel after he bats at the cursor
   const glance = t => { for (const t0 of SWIPES) { const u = t - t0 - .9; if (u > 0 && u < 1.2) return Math.sin(u / 1.2 * Math.PI); } return 0; };
 
-  function drawIsla(t) {
+  function drawIsla(t, st, reach) {
     const c = 220;                                             // centre line of her back
-    const m = mousing(t), look = glance(t) > .5 ? 1 : 0;
-    const k1 = Math.floor(t * 7) % 2, k2 = Math.floor(t * 7 + .5) % 3 === 0 ? 1 : 0;
+    const on = st > 0;                                         // the desktop is up and she's working
+    const m = on ? mousing(st) : 0, look = on && glance(st) > .5 ? 1 : 0;
+    const k1 = on ? Math.floor(t * 7) % 2 : 0, k2 = on && Math.floor(t * 7 + .5) % 3 === 0 ? 1 : 0;
+    // leaning toward the tower to press the power button: the upper body shifts right and down
+    const ldx = Math.round(14 * reach), ldy = Math.round(12 * reach), ox0 = OX, oy0 = OY;
+    OX -= ldx; OY -= ldy;
     // left arm: elbow out to the side, a short forearm to the keyboard
-    seg(c - 12, 137, c - 16, 149, 2, TOP_LO); seg(c - 15, 151, 239, 157, 2, TOP);
+    seg(c - 12, 137, c - 16, 149, 2, TOP_LO); seg(c - 15, 151, 239 - ldx, 157 - ldy, 2, TOP);
     // shoulders and torso, lit on the screen side
     ell(c, 136, 14, 4, TOP);
     for (let y = 136; y < 167; y++) {
@@ -487,8 +493,10 @@
     // right arm: short forearm to the keyboard or to the mouse
     const hand = [lerp(252, MOUSE[0] + (still ? 0 : Math.round(Math.sin(t * 5) * 1.5)), m), lerp(156, MOUSE[1] - 1, m)];
     const elbow = [lerp(c + 17, c + 20, m), lerp(149, 150, m)];
-    seg(c + 12, 138, elbow[0], elbow[1], 2, TOP_HI); seg(elbow[0], elbow[1], hand[0] - 3, hand[1], 2, TOP);
-    seg(elbow[0], elbow[1] - 1, hand[0] - 4, hand[1] - 1, 0, TOP_HI);
+    if (reach < .02) {
+      seg(c + 12, 138, elbow[0], elbow[1], 2, TOP_HI); seg(elbow[0], elbow[1], hand[0] - 3, hand[1], 2, TOP);
+      seg(elbow[0], elbow[1] - 1, hand[0] - 4, hand[1] - 1, 0, TOP_HI);
+    }
     // head (seen from behind and a little to the right): hair, then the cheek in lost profile
     const hx = c - 3, hy = 115;
     ell(hx, hy, 10, 11, HAIR);
@@ -521,6 +529,14 @@
     for (const [x0, y0, len] of [[-5, -8, 10], [-1, 4, 12], [3, 20, 10], [-6, 28, 8]]) for (let i = 0; i < len; i++) { const y = hy + y0 + i; P(hx + x0 + wave(y), y, HAIR3); }
     for (let x = hx - 6; x <= hx + 4; x++) P(x, hy - 9 + Math.round(Math.pow((x - hx + 1) / 5, 2) * 2), HAIR3);   // shine on the crown
     for (const [dx, dy] of [[-9, 164], [-6, 165], [-2, 166], [2, 165], [6, 164], [9, 162]]) { const x = hx + dx + wave(dy); P(x, dy, HAIRTIP); P(x, dy - 1, HAIR3); }
+    OX = ox0; OY = oy0;
+    // reaching down to the tower's power button
+    if (reach >= .02) {
+      const sh = [c + 12 + ldx, 138 + ldy], tip = [lerp(252, BTN[0] - 2, reach), lerp(156, BTN[1], reach)];
+      const el = [lerp(c + 17, (sh[0] + tip[0]) / 2 + 4, reach), lerp(149, (sh[1] + tip[1]) / 2 + 6, reach)];
+      seg(sh[0], sh[1], el[0], el[1], 2, TOP_HI); seg(el[0], el[1], tip[0] - 3, tip[1] - 1, 2, TOP);
+      R(tip[0] - 3, tip[1] - 2, 5, 3, SKIN); P(tip[0] + 1, tip[1] - 1, SKIN_LO);
+    }
     // chair
     const ch = c - 1;
     for (let y = 171; y < 193; y++) { const inset = y < 174 ? 174 - y : 0; R(ch - 16 + inset, y, 33 - inset * 2, 1, '#3b3f4a'); }
@@ -531,6 +547,7 @@
     for (const x of [ch - 17, ch, ch + 17]) ell(x, 215, 2, 2, '#1d2027');
     // hands: the left one types, the right one types or holds the mouse
     R(237, 156 - k2, 5, 2, SKIN); P(241, 156 - k2, SKIN_LO); P(237, 157 - k2, SKIN_LO);
+    if (reach >= .02) return;
     if (m > .5) {
       R(MOUSE[0] - 2 + (hand[0] - MOUSE[0]), MOUSE[1] - 1, 6, 3, '#ece8dc'); P(MOUSE[0] + (hand[0] - MOUSE[0]), MOUSE[1] - 1, '#a9a493');
       R(hand[0] - 3, hand[1] - 2, 6, 3, SKIN); P(hand[0] + 2, hand[1] - 1, SKIN_LO);
@@ -539,8 +556,8 @@
     }
   }
   // the mouse itself, when her hand isn't on it
-  function drawMouse(t) {
-    if (mousing(t) > .5) return;
+  function drawMouse(st) {
+    if (st > 0 && mousing(st) > .5) return;
     const x = MOUSE[0], y = MOUSE[1] + DY;
     ctx.fillStyle = LINE; ctx.fillRect(x - 3, y - 2, 8, 5);
     ctx.fillStyle = '#ece8dc'; ctx.fillRect(x - 2, y - 1, 6, 3);
@@ -560,17 +577,46 @@
   }
 
   /* ---------- Frame ---------- */
-  function frame(t) {
+  const clover = new Image(); clover.src = PIX.url('badge:clover');
+  const powerReach = b => b < 0 ? 0 : b < .45 ? ease(b / .45) : b < .6 ? 1 : b < 1 ? 1 - ease((b - .6) / .4) : 0;
+
+  // the monitor: dark until the PC is on, then the old CRT switch-on line, a boot screen, then the desktop
+  function screenState(b) {
+    const S = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(SCREEN.x + x, SCREEN.y + y + DY, w, h); };
+    if (b >= BOOTED) return;
+    if (b < 1) { S(0, 0, SCREEN.w, SCREEN.h, '#0e1116'); return; }
+    if (b < 1.25) {
+      S(0, 0, SCREEN.w, SCREEN.h, '#0e1116');
+      const k = (b - 1) / .25, h = Math.max(1, Math.round(SCREEN.h * k * k)), w = Math.round(SCREEN.w * Math.min(1, k * 3));
+      S((SCREEN.w - w) >> 1, (SCREEN.h - h) >> 1, w, h, '#e8f4ff');
+      return;
+    }
+    S(0, 0, SCREEN.w, SCREEN.h, '#1f2a3c');
+    if (clover.complete) ctx.drawImage(clover, SCREEN.x + SCREEN.w / 2 - 7, SCREEN.y + 10 + DY, 14, 14);
+    const pr = clamp01((b - 1.45) / .5);
+    S(15, 28, 24, 3, '#0e1522'); S(16, 29, Math.round(22 * pr), 1, '#a6d78e');
+    if (b < 1.45) { ctx.fillStyle = `rgba(232,244,255,${1 - (b - 1.25) / .2})`; ctx.fillRect(SCREEN.x, SCREEN.y + DY, SCREEN.w, SCREEN.h); }
+  }
+
+  function frame(t, b) {
+    const st = b - BOOTED;                                      // story time: seconds since the desktop came up
     g = ctx; OX = 0; OY = 0;
     ctx.clearRect(0, 0, W, H);
     ctx.drawImage(shell, 0, 0);
     ctx.drawImage(paneSky, 0, DY);
     drawWindowLife(t);
     ctx.drawImage(back, 0, DY);
-    const [cx0, cy0] = cursorAt(t), cx = Math.round(cx0), cy = Math.round(cy0) + DY;
-    ['k....', 'kk...', 'kwk..', 'kwwk.', 'kwwwk', 'kwkk.', 'kk...'].forEach((row, i) => [...row].forEach((ch, j) => {
-      if (ch === '.') return; ctx.fillStyle = ch === 'k' ? '#1d2433' : '#ffffff'; ctx.fillRect(cx + j, cy + i, 1, 1);
-    }));
+    screenState(b);
+    if (b < 1) { ctx.fillStyle = '#7d7560'; ctx.fillRect(292, 154 + DY, 1, 2); }               // monitor light off
+    if (b < .5) { ctx.fillStyle = '#8f8a78'; ctx.fillRect(285, 182 + DY, 1, 1); ctx.fillRect(285, 185 + DY, 1, 1); }   // tower lights off
+    else if (b < 7 && Math.random() < .5) { ctx.fillStyle = '#8f8a78'; ctx.fillRect(285, 185 + DY, 1, 1); }           // disk light flickers
+    if (b >= .45 && b < .65) { ctx.fillStyle = '#9e9478'; ctx.fillRect(BTN[0] - 1, BTN[1] - 1 + DY, 3, 3); }          // button pressed in
+    if (b >= BOOTED) {
+      const [cx0, cy0] = cursorAt(st), cx = Math.round(cx0), cy = Math.round(cy0) + DY;
+      ['k....', 'kk...', 'kwk..', 'kwwk.', 'kwwwk', 'kwkk.', 'kk...'].forEach((row, i) => [...row].forEach((ch, j) => {
+        if (ch === '.') return; ctx.fillStyle = ch === 'k' ? '#1d2433' : '#ffffff'; ctx.fillRect(cx + j, cy + i, 1, 1);
+      }));
+    }
     ctx.fillStyle = 'rgba(255,255,255,.10)';                  // screen glare
     ctx.beginPath(); ctx.moveTo(SCREEN.x + 4, SCREEN.y + DY); ctx.lineTo(SCREEN.x + 18, SCREEN.y + DY); ctx.lineTo(SCREEN.x + 6, SCREEN.y + 22 + DY); ctx.lineTo(SCREEN.x, SCREEN.y + 22 + DY); ctx.fill();
     for (let k = 0; k < 8; k++) {                             // more steam from the mug
@@ -579,9 +625,9 @@
       ctx.fillStyle = `rgba(255,255,255,${a})`; ctx.fillRect(x, y, 1, 2);
       if (ph < .5) ctx.fillRect(x + 1, y + 1, 1, 1);
     }
-    drawMouse(t);
-    const cat = sprite(282, 104, 60, 62, () => drawAxel(t)); ctx.drawImage(cat.c, cat.x, cat.y + DY); whiskers(t);
-    const is = sprite(190, 98, 102, 124, () => drawIsla(t)); ctx.drawImage(is.c, is.x, is.y + DY);
+    drawMouse(st);
+    const cat = sprite(282, 104, 60, 62, () => drawAxel(t, st)); ctx.drawImage(cat.c, cat.x, cat.y + DY); whiskers(st);
+    const is = sprite(190, 98, 112, 124, () => drawIsla(t, st, powerReach(b))); ctx.drawImage(is.c, is.x, is.y + DY);
     for (const [x, y] of SCONCES) {                                  // soft, warm glow spreading from each side wall
       const sg = ctx.createRadialGradient(x, y - 4 + DY, 3, x, y - 4 + DY, 190);
       sg.addColorStop(0, 'rgba(255,200,140,.32)'); sg.addColorStop(.1, 'rgba(255,165,80,.26)');
@@ -589,9 +635,11 @@
       ctx.fillStyle = sg; ctx.fillRect(x - 190, y - 194 + DY, 380, 380);
     }
     ctx.fillStyle = 'rgba(255,140,60,.07)'; ctx.fillRect(0, 0, W, H);         // a cosy orange hue over the room
-    const gl = ctx.createRadialGradient(260, 127 + DY, 4, 260, 127 + DY, 70);        // monitor glow
-    gl.addColorStop(0, 'rgba(170,215,255,.16)'); gl.addColorStop(1, 'rgba(170,215,255,0)');
-    ctx.fillStyle = gl; ctx.fillRect(160, 50 + DY, 200, 160);
+    if (b >= 1) {                                               // monitor glow, once it's on
+      const gl = ctx.createRadialGradient(260, 127 + DY, 4, 260, 127 + DY, 70);
+      gl.addColorStop(0, `rgba(170,215,255,${.16 * clamp01((b - 1) / .5)})`); gl.addColorStop(1, 'rgba(170,215,255,0)');
+      ctx.fillStyle = gl; ctx.fillRect(160, 50 + DY, 200, 160);
+    }
     const vg = ctx.createRadialGradient(240, 130 + DY, 120, 240, 130 + DY, 330);     // vignette
     vg.addColorStop(0, 'rgba(40,20,30,0)'); vg.addColorStop(1, 'rgba(40,20,30,.28)');
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
@@ -620,39 +668,70 @@
   }
 
   /* ---------- Timeline ---------- */
-  let start = null, done = false, raf, replaying = false;
+  // Before the press: the room waits, the screen is dark and a prompt asks the visitor to power on.
+  // Their click or tap is the gesture browsers need for sound, and it's also Isla pressing the button.
+  const prompt = document.getElementById('power');
+  let start = null, bootAt = null, done = false, raf, replaying = false;
+  const fired = new Set();
+  const once = (key, fn) => { if (!fired.has(key)) { fired.add(key); fn(); } };
+  const sfx = (...a) => window.SFX && window.SFX.play(...a);
+
   function tick(now) {
     if (done) return;
     if (start === null) start = now;
     const t = (now - start) / 1000;
-    frame(still ? 0 : t);
-    if (still) { camera(0); if (t > 2.5) finish(); else raf = requestAnimationFrame(tick); return; }
-    let z = t < T_ZOOM ? 0 : Math.min(1, (t - T_ZOOM) / (T_ZOOM_END - T_ZOOM));
-    if (replaying && t < 1.9) z = t < .4 ? 1 : 1 - (t - .4) / 1.5;     // replay: start inside the screen and pull back out
+    const b = bootAt === null ? -1 : (now - bootAt) / 1000;
+    frame(still ? 0 : t, b);
+    if (bootAt === null) { camera(0); raf = requestAnimationFrame(tick); return; }
+    if (b >= .45) once('press', () => { sfx('power'); window.SFX && window.SFX.hdd(); });
+    if (b >= BOOTED + .2) once('music', () => window.SFX && window.SFX.music());
+    if (b >= BOOTED + SWIPES[0] + .62) once('meow', () => sfx('meow', { vol: .5 }));
+    if (b >= BOOTED + SWIPES[1] + .62) once('meow2', () => sfx('purr', { vol: .45 }));
+    let z = b < T_ZOOM ? 0 : Math.min(1, (b - T_ZOOM) / (T_ZOOM_END - T_ZOOM));
+    if (replaying && b < BOOTED + 1.9) z = b < BOOTED + .4 ? 1 : 1 - (b - BOOTED - .4) / 1.5;   // replay: start inside the screen and pull back out
     camera(z);
-    if (t >= T_ZOOM_END) box.classList.add('out');
-    if (t >= T_END) { end(); return; }
+    if (b >= T_ZOOM_END) box.classList.add('out');
+    if (b >= T_END) { if (!replaying) window.track && window.track('intro_complete'); end(); return; }
     raf = requestAnimationFrame(tick);
   }
-  function finish() { if (done) return; box.classList.add('out'); setTimeout(end, 420); }
+  function boot() {
+    if (bootAt !== null || done) return;
+    window.SFX && window.SFX.unlock();
+    if (still) { finish(); return; }
+    bootAt = performance.now();
+    prompt.classList.add('gone');
+    window.track && window.track('intro_power_on');
+  }
+  function finish(skipped) {
+    if (done) return;
+    if (skipped === true && window.track) window.track('intro_skip', { stage: bootAt === null ? 'before_power_on' : 'during_intro' });
+    if (window.SFX) { window.SFX.unlock(); window.SFX.music(); }
+    box.classList.add('out'); setTimeout(end, 420);
+  }
   function end() { done = true; cancelAnimationFrame(raf); box.hidden = true; document.body.classList.remove('intro-on'); }
   function replay() {
     if (!done) return;
-    done = false; replaying = true; start = null;
+    done = false; replaying = true; start = null; fired.clear(); ['press', 'music'].forEach(k => fired.add(k));
+    bootAt = performance.now() - BOOTED * 1000;                // the computer is already on
     box.hidden = false; box.classList.add('out');
-    setup(); camera(1); frame(0);
-    requestAnimationFrame(() => box.classList.remove('out'));              // fade in over the real desktop
+    setup(); camera(1); frame(0, BOOTED);
+    requestAnimationFrame(() => box.classList.remove('out'));  // fade in over the real desktop
     raf = requestAnimationFrame(tick);
   }
   window.IslaIntro = { replay };
 
-  document.getElementById('skip').addEventListener('click', finish);
-  addEventListener('keydown', e => { if (!done && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); finish(); } });
+  document.getElementById('skip').addEventListener('click', e => { e.stopPropagation(); finish(true); });
+  box.addEventListener('click', boot);
+  addEventListener('keydown', e => {
+    if (done) return;
+    if (e.key === 'Escape') { e.preventDefault(); finish(true); return; }
+    if (bootAt === null && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); boot(); }
+  });
   let rt;
   addEventListener('resize', () => { if (done) return; clearTimeout(rt); rt = setTimeout(() => { setup(); camera(0); }, 120); });
 
   document.body.classList.add('intro-on');
-  setup(); camera(0); frame(0);
+  setup(); camera(0); frame(0, -1);
   const img = new Image();
   img.onload = () => { painting = img; buildBack(); };
   img.src = 'assets/img/painting.png';

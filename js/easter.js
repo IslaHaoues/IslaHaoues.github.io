@@ -10,7 +10,8 @@
   }
 
   /* 1. Isla's pixel twin: hover shows it (CSS); a tap or click flips it and keeps it. */
-  $('.face').addEventListener('click', e => { e.currentTarget.classList.toggle('px-on'); });
+  $('.face').addEventListener('click', e => { e.currentTarget.classList.toggle('px-on'); window.track?.('easter_egg', { egg: 'pixel_twin' }); });
+  $('.face').addEventListener('mouseenter', () => window.track?.('easter_egg', { egg: 'pixel_twin' }), { once: true });
 
   /* 2. Axel's paw: a fast cursor on the right half of the screen gets swiped at. */
   const LINE = '#2b1d24', CREAM = '#f1e6cf', CREAM_HI = '#fbf6ea', CREAM2 = '#dcc8a6', PT1 = '#8b6a52', PT2 = '#5e4232', PT3 = '#3e2a20';
@@ -50,7 +51,7 @@
     document.body.append(c);
     const off = innerWidth - x + 8 * S;
     if (still) { c.remove(); busy = false; toast('Axel swiped at your cursor.'); return; }
-    window.SFX?.play('swipe');
+    window.SFX?.play('meow', { vol: .7, rate: .95 + Math.random() * .15 });
     const anim = c.animate([
       { transform: `translateX(${off}px)` },
       { transform: 'translateX(0)', offset: .3 },
@@ -71,7 +72,7 @@
     if (samples.length < 4 || now < cool || e.clientX < innerWidth * 2 / 3) return;   // rightmost third only
     const [t0, x0, y0] = samples[0];
     const v = Math.hypot(e.clientX - x0, e.clientY - y0) / Math.max(1, now - t0);
-    if (v > 1.8) { cool = now + 2600; swipe(e.clientX + (e.clientX - x0) * .4, e.clientY + (e.clientY - y0) * .4); }
+    if (v > 1.8) { cool = now + 2600; window.track?.('easter_egg', { egg: 'axel_paw' }); swipe(e.clientX + (e.clientX - x0) * .4, e.clientY + (e.clientY - y0) * .4); }
   });
 
   /* 3. Type "axel" anywhere: he answers. */
@@ -79,7 +80,7 @@
   addEventListener('keydown', e => {
     if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
     typed = (typed + e.key.toLowerCase()).slice(-4);
-    if (typed === 'axel') { typed = ''; toast('Mrrp?'); window.SFX?.play('meow'); setTimeout(() => swipe(innerWidth * (.6 + Math.random() * .25), innerHeight * (.25 + Math.random() * .4)), 350); }
+    if (typed === 'axel') { typed = ''; window.track?.('easter_egg', { egg: 'typed_axel' }); toast('Mrrp?'); window.SFX?.play('purr'); setTimeout(() => swipe(innerWidth * (.6 + Math.random() * .25), innerHeight * (.25 + Math.random() * .4)), 350); }
   });
 
   /* 4. Golden hour: the clock switches the wallpaper to the sunset outside Isla's window. */
@@ -88,14 +89,14 @@
   clock.title = '';
   clock.addEventListener('click', () => {
     const next = PIX.wallpaper.mode() === 'day' ? 'sunset' : 'day';
-    PIX.wallpaper.setMode(next);
+    PIX.wallpaper.setMode(next); window.SFX?.play('toggle'); window.track?.('easter_egg', { egg: 'golden_hour' });
     toast(next === 'sunset' ? 'Golden hour.' : 'Back to daylight.');
   });
 
   /* 5. Feeling lucky: double-click the IslaOS button for a shower of clovers. */
   $('#start').addEventListener('dblclick', () => {
     $('#startmenu').hidden = true; $('#start').setAttribute('aria-expanded', 'false');
-    toast('Feeling lucky.'); window.SFX?.play('sparkle');
+    toast('Feeling lucky.'); window.track?.('easter_egg', { egg: 'clover_shower' }); [0, .08, .16, .24].forEach((d, i) => window.SFX?.play('tick', { delay: d, rate: 1 + i * .15 }));
     if (still) return;
     const src = PIX.url('badge:clover');
     for (let i = 0; i < 40; i++) {
@@ -112,6 +113,6 @@
 
   /* 6. Replay the intro, from the special commands file. */
   document.addEventListener('click', e => {
-    if (e.target.closest('[data-egg="replay"]') && window.IslaIntro) window.IslaIntro.replay();
+    if (e.target.closest('[data-egg="replay"]') && window.IslaIntro) { window.track?.('easter_egg', { egg: 'replay_intro' }); window.IslaIntro.replay(); }
   });
 }

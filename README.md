@@ -2,7 +2,7 @@
 
 **Live site: [islahaoues.github.io](https://islahaoues.github.io)**
 
-My portfolio, built as a small pixel-art computer. A short intro shows me at my desk with my cat Axel, then zooms into the screen. From there, every project, job and certificate opens in its own window.
+My portfolio, built as a small pixel-art computer. A short intro shows me at my desk with my cat Axel: one click powers on the computer, it boots, and the camera zooms into the screen. From there, every project, job and certificate opens in its own window.
 
 ## What's inside
 
@@ -23,6 +23,10 @@ Plain HTML, CSS and JavaScript with no framework. The room, the characters and e
 | `js/content.js` | Everything the site says |
 | `js/pixel.js` | Desktop icons and the hills wallpaper |
 | `js/easter.js` | The hidden extras |
+| `js/audio.js` | Soft clicks, cat sounds, the hard drive at power-on and a quiet lo-fi loop (toggles in the taskbar) |
+| `js/analytics.js` | Google Analytics 4 with consent mode: cookieless until a visitor allows it |
 | `css/style.css` | Layout, windows and the phone layout |
+
+Sounds: Kenney "Interface Sounds" (CC0) and tracks from Pixabay (Pixabay Content License).
 
 Fonts: Pixelify Sans and DM Sans (Google Fonts); numbers use a DM Sans subset in `assets/fonts` (SIL Open Font License).
