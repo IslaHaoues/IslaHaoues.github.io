@@ -50,6 +50,7 @@
     document.body.append(c);
     const off = innerWidth - x + 8 * S;
     if (still) { c.remove(); busy = false; toast('Axel swiped at your cursor.'); return; }
+    window.SFX?.play('swipe');
     const anim = c.animate([
       { transform: `translateX(${off}px)` },
       { transform: 'translateX(0)', offset: .3 },
@@ -78,7 +79,7 @@
   addEventListener('keydown', e => {
     if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
     typed = (typed + e.key.toLowerCase()).slice(-4);
-    if (typed === 'axel') { typed = ''; toast('Mrrp?'); setTimeout(() => swipe(innerWidth * (.6 + Math.random() * .25), innerHeight * (.25 + Math.random() * .4)), 350); }
+    if (typed === 'axel') { typed = ''; toast('Mrrp?'); window.SFX?.play('meow'); setTimeout(() => swipe(innerWidth * (.6 + Math.random() * .25), innerHeight * (.25 + Math.random() * .4)), 350); }
   });
 
   /* 4. Golden hour: the clock switches the wallpaper to the sunset outside Isla's window. */
@@ -94,7 +95,7 @@
   /* 5. Feeling lucky: double-click the IslaOS button for a shower of clovers. */
   $('#start').addEventListener('dblclick', () => {
     $('#startmenu').hidden = true; $('#start').setAttribute('aria-expanded', 'false');
-    toast('Feeling lucky.');
+    toast('Feeling lucky.'); window.SFX?.play('sparkle');
     if (still) return;
     const src = PIX.url('badge:clover');
     for (let i = 0; i < 40; i++) {

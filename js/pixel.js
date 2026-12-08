@@ -45,6 +45,8 @@
     pen:     ['.....kk', '....kyk', '...kyk.', '..kyk..', '.kyk...', 'kSk....', 'kk.....'],
     gear:    ['..k.k..', '.kSSSk.', 'kSSwSSk', '.SwwwS.', 'kSSwSSk', '.kSSSk.', '..k.k..'],
     shirt:   ['.bb.bb.', 'bbbbbbb', 'bbbbbbb', '.bbbbb.', '.bbbbb.', '.bbbbb.', '.......'],
+    speaker: ['...w...', '..ww.w.', 'wwww..w', 'wwww..w', 'wwww..w', '..ww.w.', '...w...'],
+    note:    ['..wwwww', '..w...w', '..w...w', '..w...w', 'www.www', 'www.www', '.......'],
     clover:  ['.gg.gg.', 'gggGggg', '.gGGGg.', 'gggGggg', '.gg.gg.', '...G...', '....G..']
   };
 
