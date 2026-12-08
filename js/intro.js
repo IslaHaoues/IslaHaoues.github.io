@@ -299,20 +299,27 @@
       OX -= 10;                                                   // the whole plant sits 10 px further right
       seg(377, 198, 372, 160, 0, '#4f7a3a'); seg(372, 160, 362, 128, 0, '#4f7a3a');
       seg(381, 198, 386, 172, 0, '#557f3f'); seg(386, 172, 389, 152, 0, '#557f3f');
-      const leaf = (ax, ay, dir, rx, ry) => {                  // arrow-shaped leaf hanging from the stem tip
-        const cx = ax + dir * (rx - 2), cy = ay + ry - 1;
-        ell(cx, cy, rx, ry, '#2f7a3a'); ell(cx + dir * 2, cy + 1, rx - 3, ry - 2, '#3a8c45');
-        tri(cx - rx + 1, cy + 1, cx + rx - 1, cy + 1, cx + dir * (rx + 6), cy + ry + 7, '#2f7a3a');
-        tri(cx - rx + 4, cy + 2, cx + rx - 4, cy + 2, cx + dir * (rx + 4), cy + ry + 5, '#3a8c45');
-        g.clearRect(ax - OX, ay - OY, 1, 2); g.clearRect(ax - 1 - OX, ay - OY, 3, 1);
-        seg(ax, ay + 1, cx + dir * (rx + 5), cy + ry + 6, 0, '#9fd8a0');
-        for (let i = 1; i < 4; i++) {
-          const mx = lerp(ax, cx + dir * (rx + 5), i / 4), my = lerp(ay + 1, cy + ry + 6, i / 4);
-          seg(mx, my, mx - dir * 6, my + 3, 0, '#7cc488'); seg(mx, my, mx + dir * 5, my - 2, 0, '#7cc488');
+      // one clean leaf: a rounded base that narrows to a pointed tip, veins kept inside the edge
+      const leaf = (ax, ay, ang, L, W) => {
+        const dx = Math.cos(ang), dy = Math.sin(ang);
+        const half = t => t <= 0 || t >= 1 ? 0 : W * Math.pow(Math.sin(Math.PI * Math.pow(t, .62)), .85);
+        const inside = (u, v) => Math.abs(v) <= half(u / L) - .35;              // the small margin keeps the edge free of stray pixels
+        for (let y = Math.floor(ay - L - W); y <= ay + L + W; y++) for (let x = Math.floor(ax - L - W); x <= ax + L + W; x++) {
+          const px = x - ax, py = y - ay, u = px * dx + py * dy, v = -px * dy + py * dx;
+          if (!inside(u, v)) continue;
+          const edge = !inside(u, v + (v > 0 ? 1.2 : -1.2)) || !inside(u + 1.2, v);
+          let col = v > 0 ? '#2f7a3a' : '#3a8c45';                                  // two halves, one in shade
+          if (edge) col = v > 0 ? '#276832' : '#2f7a3a';
+          else if (Math.abs(v) < .55 && u > 1 && u < L - 2) col = '#8fcf92';         // midrib
+          else for (const k of [.22, .42, .62, .8]) {                                // side veins, angled to the tip
+            const vu = k * L + Math.abs(v) * .9;
+            if (Math.abs(u - vu) < .5 && Math.abs(v) < half(u / L) - 1.2) { col = '#6fb67a'; break; }
+          }
+          P(x, y, col);
         }
       };
-      leaf(362, 126, -1, 12, 8);
-      leaf(389, 150, 1, 7, 5);
+      leaf(362, 127, Math.PI * 1.08, 26, 8);        // big leaf, hanging out to the left
+      leaf(389, 151, -Math.PI * .06, 16, 5);        // small leaf, out to the right
       R(366, 196, 24, 4, '#f2ede4'); R(366, 196, 24, 1, '#ffffff');
       for (let i = 0; i < 24; i++) R(367 + (i > 20 ? 1 : 0), 200 + i, 22 - (i > 20 ? 2 : 0), 1, '#e6dfd2');
       R(368, 201, 2, 20, '#ffffff'); R(386, 201, 2, 20, '#cfc6b6');
