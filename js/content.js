@@ -337,10 +337,10 @@
     const name = c.name.replace('&', '&amp;');
     ITEMS[c.id] = {
       title: c.label, label: c.label, icon: 'page+medal', badge: `assets/badges/${c.badge}.png`, w: c.img ? 720 : 520,
-      html: `<h3>${name}</h3><p class="meta">${c.by}${c.date ? ' · ' + c.date : ''}</p>
+      html: `<div class="cert-head"><div><h3>${name}</h3><p class="meta">${c.by}${c.date ? ' · ' + c.date : ''}</p></div>
+        ${c.verify ? links([['Verify this credential', c.verify]]) : ''}</div>
         ${c.img ? `<figure><img src="assets/certs/${c.img}" alt="${name} certificate awarded to Isla Haoues"></figure>`
-                : '<div class="cert-slot">Certificate image coming soon</div>'}
-        ${c.verify ? links([['Verify this credential', c.verify]]) : ''}`
+                : '<div class="cert-slot">Certificate image coming soon</div>'}`
     };
   });
 

@@ -47,7 +47,9 @@
     w.style.width = W + 'px';
     const x0 = innerWidth > 900 ? $('#icons').getBoundingClientRect().right + 16 : 12;
     w.style.left = clamp(x0 + cascade * 32, 8, innerWidth - W - 8) + 'px';
-    w.style.top = clamp(20 + cascade * 30, 8, innerHeight - TB - 260) + 'px';
+    const top = clamp(20 + cascade * 30, 8, innerHeight - TB - 260);
+    w.style.top = top + 'px';
+    if (innerWidth > 720) w.style.maxHeight = (innerHeight - TB - top - 14) + 'px';   // never runs past the taskbar; the inside scrolls instead
     cascade = (cascade + 1) % 7;
 
     layer.append(w);
