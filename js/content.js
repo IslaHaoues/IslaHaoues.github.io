@@ -239,7 +239,7 @@
       title: 'Movie recommender', label: 'Movie recommender', icon: 'page+film', w: 820,
       html: `
         <h3>A movie recommender that learns from a few ratings</h3>
-        <p class="lede">A web app that recommends movies from a handful of ratings, using collaborative filtering trained on 20 million MovieLens ratings. Built with Baker Husein.</p>
+        <p class="lede">A web app that recommends movies from a handful of ratings, using collaborative filtering trained on 20 million MovieLens ratings.</p>
         ${stats([['~2×', 'as accurate as recommending the most popular movies'], ['26,744', 'movies in the catalog'], ['Live', 'demo on Vercel']])}
         ${img('movies-home.webp', 'The recommender home page with a carousel of popular movies', 'The live site')}
         <h4>How it works</h4>
