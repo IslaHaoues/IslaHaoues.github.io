@@ -2,7 +2,7 @@
    Until a visitor answers, analytics cookies stay off and GA4 only receives anonymous, cookieless pings.
    A small note asks once (after the intro); the answer is remembered in this browser.
    window.track(name, params) sends one event; the site calls it for the moments worth measuring. */
-{
+(function () {   // own function scope: Safari 16 lets same-named functions in plain { } blocks collide across files
   const ID = 'G-78R2LN7KL2';
   const KEY = 'islaos-consent';
   const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
@@ -57,4 +57,4 @@
     const show = () => { if (!intro || intro.hidden) { note.hidden = false; return true; } return false; };
     if (!show()) new MutationObserver((_, o) => { if (show()) o.disconnect(); }).observe(intro, { attributes: true, attributeFilter: ['hidden'] });
   }
-}
+})();

@@ -2,7 +2,7 @@
    Files live in assets/audio (Kenney "Interface Sounds", CC0; Pixabay sounds and music, Pixabay licence).
    Browsers only allow sound after a click or key press, so nothing can play before the visitor powers on.
    Both effects and music can be switched off in the taskbar; the choice is remembered. */
-{
+(function () {   // own function scope: Safari 16 lets same-named functions in plain { } blocks collide across files
   const $ = s => document.querySelector(s);
   const FILES = ['click', 'open', 'close', 'tick', 'toggle', 'power', 'hdd', 'meow', 'purr', 'lofi'];
   const LEVEL = { click: .35, open: .4, close: .35, tick: .3, toggle: .35, power: .4, hdd: .5, meow: .5, purr: .5 };
@@ -95,4 +95,4 @@
   addEventListener('keydown', unlock);
 
   window.SFX = { play, unlock, hdd, music: startMusic };
-}
+})();

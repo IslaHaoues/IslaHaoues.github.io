@@ -1,6 +1,6 @@
 /* The intro: a pixel-art room with Isla and Axel at sunset, then a zoom into the monitor.
    Plays on every load. Every object is drawn on its own layer and gets a thin dark outline. */
-{
+(function () {   // own function scope: Safari 16 lets same-named functions in plain { } blocks collide across files
   const W = 480, CORE = 270;                              // scene width and the height of the room itself
   const T_ZOOM = 7.6, T_ZOOM_END = 9.1, T_END = 9.6;      // seconds after the power button is pressed
   const BOOTED = 2.0;                                     // the desktop is on screen this long after the press
@@ -789,4 +789,4 @@
   img.onload = () => { painting = img; buildBack(); };
   img.src = 'assets/img/painting.png';
   raf = requestAnimationFrame(tick);
-}
+})();

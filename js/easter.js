@@ -1,5 +1,5 @@
 /* Easter eggs. All of them are listed, coyly, in special-commands.txt. */
-{
+(function () {   // own function scope: Safari 16 lets same-named functions in plain { } blocks collide across files
   const $ = s => document.querySelector(s);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const introOn = () => { const i = $('#intro'); return i && !i.hidden; };
@@ -115,4 +115,4 @@
   document.addEventListener('click', e => {
     if (e.target.closest('[data-egg="replay"]') && window.IslaIntro) { window.track?.('easter_egg', { egg: 'replay_intro' }); window.IslaIntro.replay(); }
   });
-}
+})();

@@ -1,5 +1,5 @@
 /* Pixel art drawn in code: desktop icons (16x16 grids) and the hills wallpaper. */
-{
+(function () {   // own function scope: Safari 16 lets same-named functions in plain { } blocks collide across files
   // One letter per colour. "." is transparent.
   const PAL = {
     k: '#1d2433', w: '#ffffff', s: '#a9b4c2', S: '#5b6673', f: '#f1c7a5',
@@ -177,4 +177,4 @@
   }
 
   window.PIX = { url, wallpaper, paint, PAL };
-}
+})();

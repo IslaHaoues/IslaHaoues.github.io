@@ -1,5 +1,5 @@
 /* Everything the portfolio says. Each entry is one icon and one window. */
-{
+(function () {   // own function scope: Safari 16 lets same-named functions in plain { } blocks collide across files
   const GH = 'https://github.com/IslaHaoues/';
   const img = (f, alt, cap) => `<figure><img src="assets/img/${f}" alt="${alt}" loading="lazy">${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
   const stats = list => `<div class="stats">${list.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
@@ -346,4 +346,4 @@
 
   window.ITEMS = ITEMS;
   window.DESK = ['about', 'experience', 'education', 'projects', 'certificates', 'cv', 'contact'];
-}
+})();

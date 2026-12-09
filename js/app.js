@@ -1,5 +1,5 @@
 /* IslaOS window manager: icons, windows, taskbar, start menu and links (#id). */
-{
+(function () {   // own function scope: Safari 16 lets same-named functions in plain { } blocks collide across files
   const $ = (s, r = document) => r.querySelector(s);
   const ITEMS = window.ITEMS;
   const layer = $('#windows'), tasks = $('#tasks');
@@ -213,4 +213,4 @@
   tick(); setInterval(tick, 15000);
   PIX.wallpaper($('#wall'));
   if (location.hash.length > 1) openWin(location.hash.slice(1));
-}
+})();
