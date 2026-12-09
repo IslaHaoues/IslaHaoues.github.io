@@ -270,7 +270,7 @@
       title: 'RL task scheduler', label: 'RL task scheduler', icon: 'page+gear', w: 760,
       html: `
         <h3>Can reinforcement learning beat classic task schedulers?</h3>
-        <p class="lede">We trained a Deep Q-Network scheduler and compared it with four classic rules across four workload types. Built with Baker Husein.</p>
+        <p class="lede">We trained a Deep Q-Network scheduler and compared it with four classic rules across four workload types.</p>
         ${stats([['No', 'the learned scheduler didn\'t win'], ['35–59%', 'less waiting with Shortest Job First vs FCFS'], ['4 × 3', 'workloads × random seeds']])}
         ${img('rl-waiting.webp', 'Bar chart of average waiting time by scheduler and workload', 'Average waiting time by scheduler')}
         <p>The DQN ended up behaving almost exactly like first-come-first-served. The lesson carries straight into experimentation: always compare against a strong, simple baseline, and report a negative result honestly.</p>
