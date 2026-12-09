@@ -50,7 +50,7 @@
     c.style.left = (x - 4 * S) + 'px'; c.style.top = (y - 7 * S) + 'px';
     document.body.append(c);
     const off = innerWidth - x + 8 * S;
-    if (still) { c.remove(); busy = false; toast('Axel swiped at your cursor.'); return; }
+    if (still) { c.remove(); c.width = 0; busy = false; toast('Axel swiped at your cursor.'); return; }
     window.SFX?.play('meow', { vol: .7, rate: .95 + Math.random() * .15 });
     const anim = c.animate([
       { transform: `translateX(${off}px)` },
@@ -60,7 +60,7 @@
       { transform: 'translateX(0)', offset: .62 },
       { transform: `translateX(${off}px)` }
     ], { duration: 950, easing: 'cubic-bezier(.2,.8,.3,1)' });
-    anim.onfinish = () => { c.remove(); busy = false; };
+    anim.onfinish = () => { c.remove(); c.width = 0; busy = false; };
     if (Math.random() < .5) setTimeout(() => toast(QUIPS[Math.floor(Math.random() * QUIPS.length)]), 400);
   }
   let samples = [], cool = 0;

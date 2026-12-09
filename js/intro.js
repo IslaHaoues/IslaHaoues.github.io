@@ -46,6 +46,7 @@
   function word(txt, x, y, c) { [...txt].forEach((ch, i) => FONT[ch].forEach((row, r) => [...row].forEach((v, j) => { if (v === 'k') P(x + i * 4 + j, y + r, c); }))); }
 
   function layer(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+  const free = c => { if (c) { c.width = 0; c.height = 0; } };   // hands a canvas's memory back to the browser right away
   function outline(c, col) {
     const w = c.width, h = c.height, x = c.getContext('2d');
     const d = x.getImageData(0, 0, w, h), a = d.data, o = new Uint8ClampedArray(a);
@@ -59,8 +60,17 @@
     x.putImageData(new ImageData(o, w, h), 0, 0);
   }
   // Draw fn into a fresh layer covering (x, y, w, h) in core coordinates, then outline it.
-  function sprite(x, y, w, h, fn, col = LINE) {
-    const c = layer(w + 2, h + 2), prev = [g, OX, OY];
+  // iPhone Safari caps the memory all canvases may use and frees old ones slowly, so the sprites redrawn on
+  // every frame (Isla, Axel) reuse one buffer each (key) instead of making a new canvas 60 times a second.
+  const reuse = {};
+  function sprite(x, y, w, h, fn, col = LINE, key) {
+    let c;
+    if (key) {
+      c = reuse[key];
+      if (!c || c.width !== w + 2 || c.height !== h + 2) { if (c) free(c); c = reuse[key] = layer(w + 2, h + 2); }
+      else c.getContext('2d').clearRect(0, 0, c.width, c.height);
+    } else c = layer(w + 2, h + 2);
+    const prev = [g, OX, OY];
     g = c.getContext('2d'); OX = x - 1; OY = y - 1;
     fn();
     outline(c, col);
@@ -88,7 +98,7 @@
 
   /* ---------- The room shell: walls, ceiling and floor in one-point perspective ---------- */
   function buildShell() {
-    shell = layer(W, H);
+    free(shell); shell = layer(W, H);
     g = shell.getContext('2d'); OX = 0; OY = -DY;
     const top = BW.y0, bot = BW.y1, vx = 240, far = 6;
     const ext = (cx, cy) => [cx + (cx - vx) * far, cy + (cy - VY) * far];
@@ -146,12 +156,12 @@
 
   /* ---------- The view: a city skyline at sunset (sky and city on separate layers so clouds pass between) ---------- */
   function buildPane() {
-    paneSky = layer(W, CORE);
+    free(paneSky); paneSky = layer(W, CORE);
     g = paneSky.getContext('2d'); OX = 0; OY = 0;
     for (let y = 0; y < 100; y++) R(PANE.x, PANE.y + y, PANE.w, 1, SUNSET[Math.min(8, Math.floor(y / 11))]);
     ell(146, PANE.y + 86, 13, 13, 'rgba(255,220,150,.35)'); ell(146, PANE.y + 86, 8, 8, '#ffe7a6'); ell(146, PANE.y + 86, 6, 6, '#fff3cf');
 
-    paneCity = layer(W, CORE);
+    free(paneCity); paneCity = layer(W, CORE);
     g = paneCity.getContext('2d');
     const rf = rng(5), B = PANE.y + 100;                       // skyline base = far river bank
     let x = PANE.x;
@@ -229,9 +239,9 @@
 
   /* ---------- Static objects, each outlined ---------- */
   function buildBack() {
-    back = layer(W, CORE);
+    free(back); back = layer(W, CORE);
     const bg = back.getContext('2d');
-    const add = s => bg.drawImage(s.c, s.x, s.y);
+    const add = s => { bg.drawImage(s.c, s.x, s.y); free(s.c); };
 
     // rug
     add(sprite(130, 222, 182, 34, () => {
@@ -649,8 +659,8 @@
       if (ph < .5) ctx.fillRect(x + 1, y + 1, 1, 1);
     }
     drawMouse(st);
-    const cat = sprite(282, 104, 60, 62, () => drawAxel(t, st)); ctx.drawImage(cat.c, cat.x, cat.y + DY); whiskers(st);
-    const is = sprite(190, 98, 112, 124, () => drawIsla(t, st, powerReach(b))); ctx.drawImage(is.c, is.x, is.y + DY);
+    const cat = sprite(282, 104, 60, 62, () => drawAxel(t, st), LINE, 'axel'); ctx.drawImage(cat.c, cat.x, cat.y + DY); whiskers(st);
+    const is = sprite(190, 98, 112, 124, () => drawIsla(t, st, powerReach(b)), LINE, 'isla'); ctx.drawImage(is.c, is.x, is.y + DY);
     // before the power-on the room is dark: only the sunset window glows
     if (light < 1) {
       const d = 1 - light;
@@ -711,7 +721,8 @@
   const once = (key, fn) => { if (!fired.has(key)) { fired.add(key); fn(); } };
   const sfx = (...a) => window.SFX && window.SFX.play(...a);
 
-  function tick(now) {
+  function tick(now) { try { tickInner(now); } catch (err) { bail(err); } }
+  function tickInner(now) {
     if (done) return;
     if (start === null) start = now;
     const t = (now - start) / 1000;
@@ -765,8 +776,15 @@
   let rt;
   addEventListener('resize', () => { if (done) return; clearTimeout(rt); rt = setTimeout(() => { setup(); camera(0); }, 120); });
 
+  // Safety net: if a phone can't draw the scene (for example when it is out of canvas memory), skip straight
+  // to the desktop rather than leaving the visitor on an empty screen.
+  function bail(err) {
+    if (done) return;
+    if (window.track) window.track('intro_error', { message: String(err && err.message || err).slice(0, 90) });
+    box.classList.add('out'); end();
+  }
   document.body.classList.add('intro-on');
-  setup(); camera(0); frame(0, -1);
+  try { if (!ctx) throw new Error('no 2d context'); setup(); camera(0); frame(0, -1); } catch (err) { bail(err); }
   const img = new Image();
   img.onload = () => { painting = img; buildBack(); };
   img.src = 'assets/img/painting.png';

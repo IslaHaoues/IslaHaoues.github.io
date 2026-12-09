@@ -104,7 +104,7 @@
       H = Math.max(100, Math.round(W * r.height / Math.max(1, r.width)));
       cv.width = W; cv.height = H;
 
-      sky = layer(W, H);
+      if (sky) sky.width = sky.height = 0; sky = layer(W, H);   // free the old one first (iPhone canvas memory cap)
       const s = sky.getContext('2d');
       const skyH = H * .75;
       for (let y = 0; y < H; y++) {
@@ -117,7 +117,7 @@
         }
       }
 
-      hills = layer(W, H);
+      if (hills) hills.width = hills.height = 0; hills = layer(W, H);
       const h = hills.getContext('2d');
       HILLS.forEach(L => {
         for (let x = 0; x < W; x++) {
@@ -136,7 +136,7 @@
       });
 
       if (MODES[mode].tint) { h.globalCompositeOperation = 'source-atop'; h.fillStyle = MODES[mode].tint; h.fillRect(0, 0, W, H); h.globalCompositeOperation = 'source-over'; }
-      clouds = [];
+      clouds.forEach(c => { c.img.width = 0; }); clouds = [];
       const n = Math.max(3, Math.round(W / 70));
       for (let i = 0; i < n; i++) {
         clouds.push({ img: cloud(18 + Math.floor(rnd() * 22)), x: rnd() * W, y: 6 + rnd() * H * .35, v: 1.2 + rnd() * 1.8 });
